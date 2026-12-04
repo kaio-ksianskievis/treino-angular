@@ -6,7 +6,7 @@
         <p class="text-secondary small mb-0">Acesse sua conta para continuar</p>
       </div>
 
-      <form [formGroup]="loginForm" >
+      <form [formGroup]="loginForm"  (submit)="login()">
         <div class="form-floating mb-3">
           <input
             formControlName="username"
