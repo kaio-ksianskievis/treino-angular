@@ -10,10 +10,11 @@ import { DarkenOnHover } from '../../../directives/darken-on-hover/darken-on-hov
 import { JwtDecodeOptions } from 'jwt-decode';
 import { LoginService } from '../../login/login-service';
 import {jwtDecode} from 'jwt-decode';
+import { Logout } from '../../logout/logout';
 
 @Component({
   selector: 'app-photo-list',
-  imports: [PhotoComponent, LoadMore, Card, DarkenOnHover],
+  imports: [PhotoComponent, LoadMore, Card, DarkenOnHover, Logout],
   templateUrl: './photo-list.html',
   styleUrl: './photo-list.css',
 })
@@ -56,9 +57,9 @@ export class PhotoList {
     photoService.listFromUserPaginaded(this.username, 1).subscribe((res) => {
       this.allPhotos = res;
       this.filteredPhotos = res;
-      const token:any = this.loginService.getToken()
-      const user:any = jwtDecode(token);
-      this.nome = user.name
+      const token: any = this.loginService.getToken();
+      const user: any = jwtDecode(token);
+      this.nome = user.name;
       this.dec.markForCheck();
     });
   }
@@ -73,7 +74,5 @@ export class PhotoList {
         this.dec.markForCheck();
       }
     });
-
-
   }
 }
