@@ -1,0 +1,33 @@
+<div class="text-center mt-3 mb-3">
+    <form>
+        <i class="fa fa-search m-1"></i>
+        <input class="rounded"
+               type="search"
+               placeholder="search..."
+               autofocus
+               (input)="fazFiltro($event)"
+        >
+    </form>
+</div>
+<ol class="list-unstyled row g-4">
+  @for(photo of filteredPhotos;track photo.id){
+    <li class="col-4">
+      <app-card darken-on-hover>
+        <photo-component [url]="photo.url"  [description]="photo.description"></photo-component>
+        <i class="fa fa-heart-o m-2">{{photo.likes}}</i>
+        <i class="fa fa-comment-o m-2">{{photo.comments}}</i>
+      </app-card>
+
+    </li>
+  } @empty {
+    <div class="text-center">
+      <h2>sorry, we didn't find that picture</h2>
+      <p>
+       please,
+        check the image description
+      </p>
+    </div>
+  }
+</ol>
+
+<app-load-more (click)="loadMore()" [hasMore]="hasMore" ></app-load-more>
