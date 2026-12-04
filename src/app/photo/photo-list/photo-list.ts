@@ -57,11 +57,14 @@ export class PhotoList {
   ) {
     this.username = activate.snapshot.params['username'];
     photoService.listFromUserPaginaded(this.username, 1).subscribe((res) => {
+      console.log(res);
       this.allPhotos = res;
       this.filteredPhotos = res;
       const token: string | any = this.loginService.getToken();
-      const user: string | any = jwtDecode(token);
-      this.nome = user.name;
+      if(token != null) {
+        const user: string | any = jwtDecode(token);
+        this.nome = user.name;
+      }
       this.logado = this.loginService.hasToken();
       this.dec.markForCheck();
     });
