@@ -16,9 +16,7 @@
             placeholder="nome@exemplo.com"
           />
           @if (loginForm.getError('required','username')){
-            <small class="text-danger d-block mt-2">
-              Username is required!
-            </small>
+            <app-validation-massage text="Username is required!"></app-validation-massage>
           }
 
           <label for="loginEmail">E-mail</label>
@@ -34,9 +32,7 @@
             placeholder="Senha"
           />
           @if(loginForm.getError("required","password")){
-            <small class="text-danger d-block mt-2">
-              Password is required!
-            </small>
+            <app-validation-massage text="Password is required!"></app-validation-massage>
           }
           <label for="loginSenha">Senha</label>
         </div>
