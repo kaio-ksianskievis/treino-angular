@@ -1,5 +1,6 @@
 import { Component, ChangeDetectorRef } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import {jwtDecode} from 'jwt-decode';
+import { ActivatedRoute } from '@angular/router';
 
 import { PhotoComponent } from '../photo.component';
 import { Photo } from '../photo';
@@ -7,9 +8,7 @@ import { PhotoService } from '../photo.service';
 import { LoadMore } from '../../load-more/load-more';
 import { Card } from '../../card/card';
 import { DarkenOnHover } from '../../../directives/darken-on-hover/darken-on-hover';
-import { JwtDecodeOptions } from 'jwt-decode';
 import { LoginService } from '../../login/login-service';
-import {jwtDecode} from 'jwt-decode';
 import { Logout } from '../../logout/logout';
 import { LoginButton } from '../../login-button/login-button';
 
