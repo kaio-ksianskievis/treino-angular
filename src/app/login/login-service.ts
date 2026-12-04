@@ -17,4 +17,5 @@ export class LoginService {
   hasToken(){
      return !!this.getToken();
   }
+
 }

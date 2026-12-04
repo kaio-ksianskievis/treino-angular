@@ -1,5 +1,5 @@
 import { Component, ChangeDetectorRef } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { PhotoComponent } from '../photo.component';
 import { Photo } from '../photo';
@@ -7,6 +7,9 @@ import { PhotoService } from '../photo.service';
 import { LoadMore } from '../../load-more/load-more';
 import { Card } from '../../card/card';
 import { DarkenOnHover } from '../../../directives/darken-on-hover/darken-on-hover';
+import { JwtDecodeOptions } from 'jwt-decode';
+import { LoginService } from '../../login/login-service';
+import {jwtDecode} from 'jwt-decode';
 
 @Component({
   selector: 'app-photo-list',
@@ -21,6 +24,7 @@ export class PhotoList {
   hasMore: boolean = true;
   page: number = 1;
   username: string = '';
+  nome: string = '';
 
   fazFiltro(event: Event) {
     this.hasMore = true;
@@ -46,11 +50,15 @@ export class PhotoList {
     private photoService: PhotoService,
     private dec: ChangeDetectorRef,
     private activate: ActivatedRoute,
+    private loginService: LoginService,
   ) {
     this.username = activate.snapshot.params['username'];
     photoService.listFromUserPaginaded(this.username, 1).subscribe((res) => {
       this.allPhotos = res;
       this.filteredPhotos = res;
+      const token:any = this.loginService.getToken()
+      const user:any = jwtDecode(token);
+      this.nome = user.name
       this.dec.markForCheck();
     });
   }
@@ -65,5 +73,7 @@ export class PhotoList {
         this.dec.markForCheck();
       }
     });
+
+
   }
 }
