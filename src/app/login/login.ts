@@ -3,6 +3,8 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { ValidationMassage } from '../validation-massage/validation-massage';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { tap } from 'rxjs';
+import {LoginService} from './login-service'
 
 
 
@@ -14,7 +16,7 @@ import { Router } from '@angular/router';
 })
 export class Login {
   loginForm: FormGroup;
-  constructor(public formBuilder: FormBuilder,public http: HttpClient,public navigate: Router ) {
+  constructor(public formBuilder: FormBuilder,public http: HttpClient,public navigate: Router, public loginService: LoginService ) {
     this.loginForm = this.formBuilder.group({
       username: ['', Validators.required],
       password: ['', Validators.required],
@@ -24,7 +26,11 @@ export class Login {
   login() {
     const username  = this.loginForm.getRawValue().username;
     const password = this.loginForm.getRawValue().password;
-    this.http.post('http://localhost:3000/user/login',{userName:username, password:password})
+    this.http.post('http://localhost:3000/user/login',{userName:username, password:password},{observe: 'response'})
+      .pipe(tap(res=>{
+        const token = res.headers.get('x-access-token');
+        this.loginService.setToken(token);
+      }))
       .subscribe({next: res => {this.navigate.navigate(["user",username])},
         error: HttpErrorResponse => {
         this.loginForm.reset();
