@@ -11,10 +11,11 @@ import { JwtDecodeOptions } from 'jwt-decode';
 import { LoginService } from '../../login/login-service';
 import {jwtDecode} from 'jwt-decode';
 import { Logout } from '../../logout/logout';
+import { LoginButton } from '../../login-button/login-button';
 
 @Component({
   selector: 'app-photo-list',
-  imports: [PhotoComponent, LoadMore, Card, DarkenOnHover, Logout],
+  imports: [PhotoComponent, LoadMore, Card, DarkenOnHover, Logout, LoginButton],
   templateUrl: './photo-list.html',
   styleUrl: './photo-list.css',
 })
@@ -26,6 +27,7 @@ export class PhotoList {
   page: number = 1;
   username: string = '';
   nome: string = '';
+  logado: boolean = false;
 
   fazFiltro(event: Event) {
     this.hasMore = true;
@@ -57,9 +59,10 @@ export class PhotoList {
     photoService.listFromUserPaginaded(this.username, 1).subscribe((res) => {
       this.allPhotos = res;
       this.filteredPhotos = res;
-      const token: any = this.loginService.getToken();
-      const user: any = jwtDecode(token);
+      const token: string | any = this.loginService.getToken();
+      const user: string | any = jwtDecode(token);
       this.nome = user.name;
+      this.logado = this.loginService.hasToken();
       this.dec.markForCheck();
     });
   }

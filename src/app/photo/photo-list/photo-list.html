@@ -2,13 +2,17 @@
   <div class="bg-light border rounded-4 p-4 mb-4 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
     <div>
       <p class="text-secondary small text-uppercase fw-semibold mb-1">Galeria</p>
-      <h1 class="h4 fw-bold mb-1">Olá {{nome}}, bem-vindo de volta!</h1>
+      <h2 class="h4 fw-bold mb-1">Olá {{nome}}, bem-vindo de volta!</h2>
       <p class="text-secondary small mb-0">Explore as fotos, filtre por descrição e carregue mais quando quiser.</p>
     </div>
     <span class="badge text-bg-primary rounded-pill px-3 py-2 align-self-start align-self-sm-center">
       {{ filteredPhotos.length }} {{ filteredPhotos.length === 1 ? 'foto' : 'fotos' }}
     </span>
-    <app-logout></app-logout>
+    @if(logado){
+      <app-logout></app-logout>
+    } @else {
+      <app-login-button></app-login-button>
+    }
   </div>
 
 
