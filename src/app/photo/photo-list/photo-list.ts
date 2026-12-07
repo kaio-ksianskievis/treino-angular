@@ -1,6 +1,6 @@
 import { Component, ChangeDetectorRef } from '@angular/core';
 import {jwtDecode} from 'jwt-decode';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { PhotoComponent } from '../photo.component';
 import { Photo } from '../photo';
@@ -14,7 +14,7 @@ import { LoginButton } from '../../login-button/login-button';
 
 @Component({
   selector: 'app-photo-list',
-  imports: [PhotoComponent, LoadMore, Card, DarkenOnHover, Logout, LoginButton],
+  imports: [PhotoComponent, LoadMore, Card, DarkenOnHover, Logout, LoginButton, RouterLink],
   templateUrl: './photo-list.html',
   styleUrl: './photo-list.css',
 })
@@ -60,7 +60,7 @@ export class PhotoList {
       this.allPhotos = res;
       this.filteredPhotos = res;
       const token: string | any = this.loginService.getToken();
-      if(token != null) {
+      if (token != null) {
         const user: string | any = jwtDecode(token);
         this.nome = user.name;
       }

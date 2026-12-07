@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { Form } from './form/form';
+import { Form } from './cadastro_fotos/form';
 import { PhotoList } from './photo/photo-list/photo-list';
 import { NotFound } from './not-found/not-found';
 import { Login } from './login/login';
@@ -8,7 +8,7 @@ import { FotoHome } from './foto-home/foto-home';
 
 
 export const routes: Routes = [
-  {path:"kaio",component:Form},
+  {path:"p/add",component:Form},
   {path: "user/:username", component:PhotoList},
   {path:"",component:FotoHome,children:[
     {path:"",component:Login},

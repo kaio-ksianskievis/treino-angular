@@ -1,0 +1,73 @@
+<div
+  class="min-vh-100 d-flex align-items-center justify-content-center py-4 text-light"
+  style="background: radial-gradient(circle at top left, #1e294b 0%, #111629 55%, #0b0e1a 100%);"
+>
+  <div class="col-12 col-sm-10 col-md-8 col-lg-6 px-3">
+    <div
+      class="card rounded-4 p-4 p-sm-5 text-light"
+      style="background-color: rgba(20, 26, 48, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(138, 127, 224, 0.24); box-shadow: 0 0.85rem 1.8rem rgba(6, 9, 20, 0.5);"
+    >
+      <div class="text-center mb-4">
+        <p
+          class="small text-uppercase fw-semibold mb-1"
+          style="color: #f39c6b; letter-spacing: 0.08em;"
+        >
+          Galeria
+        </p>
+        <h1 class="h4 fw-bold text-white mb-1">Nova foto</h1>
+        <p class="small mb-0" style="color: #b8c0dc;">
+          Selecione uma imagem e adicione uma descrição
+        </p>
+      </div>
+
+      <form>
+        <div class="mb-4">
+          <label for="photoFile" class="form-label small fw-medium" style="color: #d2d8ee;">
+            Arquivo da imagem
+          </label>
+          <input
+            id="photoFile"
+            type="file"
+            accept="image/*"
+            class="form-control rounded-3 text-light"
+            style="background-color: rgba(12, 16, 32, 0.82); border: 1px solid rgba(164, 174, 208, 0.35);"
+          />
+          <div class="form-text small mt-1" style="color: #8f99bd;">
+            Formatos aceitos: JPG, PNG ou WEBP.
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="photoDescription" class="form-label small fw-medium" style="color: #d2d8ee;">
+            Descrição
+          </label>
+          <textarea
+            id="photoDescription"
+            rows="3"
+            class="form-control rounded-3 text-light"
+            style="background-color: rgba(12, 16, 32, 0.82); border: 1px solid rgba(164, 174, 208, 0.35);"
+            placeholder="Escreva uma descrição para a foto..."
+          ></textarea>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row gap-2 pt-2">
+          <button
+            type="submit"
+            class="btn flex-grow-1 py-2 rounded-3 fw-semibold text-white border-0 shadow-sm"
+            style="background: linear-gradient(135deg, #6b5ce7 0%, #e07a5f 100%);"
+          >
+            Enviar
+          </button>
+          <button
+            [routerLink]="'/user/'+usermame"
+            type="button"
+            class="btn py-2 px-4 rounded-3 fw-medium"
+            style="background-color: rgba(12, 16, 32, 0.75); border: 1px solid rgba(164, 174, 208, 0.35); color: #d2d8ee;"
+          >
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
