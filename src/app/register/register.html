@@ -1,83 +1,106 @@
-<div class="container min-vh-100 d-flex align-items-center justify-content-center py-4">
-  <div class="col-12 col-sm-10 col-md-7 col-lg-5">
-    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
-      <div class="text-center mb-4">
-        <p class="text-secondary small text-uppercase fw-semibold mb-1">Nova conta</p>
-        <h1 class="h4 fw-bold mb-1">Criar conta</h1>
-        <p class="text-secondary small mb-0">Preencha seus dados para começar</p>
+<div
+  class="card border border-light border-opacity-10 shadow-lg rounded-4 text-light"
+  style="background-color: rgba(20, 26, 48, 0.88); backdrop-filter: blur(10px);"
+>
+  <div class="card-body p-4 p-sm-5">
+    <div class="text-center mb-4">
+      <p class="small text-uppercase fw-semibold mb-1" style="color: #f39c6b; letter-spacing: 0.08em;">
+        Nova conta
+      </p>
+      <h1 class="h4 fw-bold mb-1 text-white">Criar conta</h1>
+      <p class="small mb-0" style="color: #b8c0dc;">Preencha seus dados para começar</p>
+    </div>
+
+    <form #form="ngForm" [formGroup]="registerForm" (submit)="signup()">
+      <div class="mb-3">
+        <label for="fullName" class="form-label small fw-medium" style="color: #d2d8ee;">
+          Nome Completo
+        </label>
+        <input
+          formControlName="fullName"
+          id="fullName"
+          type="text"
+          class="form-control rounded-3 text-light border-secondary border-opacity-50"
+          style="background-color: rgba(12, 16, 32, 0.75);"
+          placeholder="Seu nome completo"
+          required
+        />
+        @if (registerForm.getError('required', 'fullName') && (form.submitted || registerForm.get("fullName")?.touched)) {
+          <app-validation-massage text="Full Name is required!"></app-validation-massage>
+        }
       </div>
 
-      <form [formGroup]="registerForm"  (submit)="signup()" >
-        <div class="mb-3">
-          <label for="fullName" class="form-label small fw-medium">Nome Completo</label>
-          <input
-            formControlName="fullName"
-            id="fullName"
-            type="text"
-            class="form-control rounded-3"
-            placeholder="Seu nome completo"
-            required
-          />
-          @if (registerForm.getError("required",'fullName')){
-            <app-validation-massage text="Full Name is required!"></app-validation-massage>
-          }
-
-        </div>
-
-        <div class="mb-3">
-          <label for="username" class="form-label small fw-medium">Username</label>
-          <input
-            formControlName="userName"
-            id="username"
-            type="text"
-            class="form-control rounded-3"
-            placeholder="ex: seu_usuario"
-            required
-          />
-          @if (registerForm.getError("required",'userName')){
-            <app-validation-massage text="Username is required!"></app-validation-massage>
-          }
-        </div>
-
-        <div class="mb-3">
-          <label for="email" class="form-label small fw-medium">Email</label>
-          <input
-            formControlName="email"
-            id="email"
-            type="email"
-            class="form-control rounded-3"
-            placeholder="nome@exemplo.com"
-            required
-          />
-          @if (registerForm.getError("required",'email')|| registerForm.getError("email","email")){
-            <app-validation-massage text="Email válid is required!"></app-validation-massage>
-          }
-        </div>
-
-        <div class="mb-4">
-          <label for="password" class="form-label small fw-medium">Senha</label>
-          <input
-            formControlName="password"
-            id="password"
-            type="password"
-            class="form-control rounded-3"
-            placeholder="Digite sua senha"
-            required
-          />
-          @if (registerForm.getError("required",'password') ){
-            <app-validation-massage text="Password is required!"></app-validation-massage>
-          }
-        </div>
-
-        <button [disabled]="registerForm.invalid" type="submit" class="btn btn-primary w-100 py-2 rounded-3 fw-medium">
-          Cadastrar
-        </button>
-      </form>
-
-      <div class="text-center mt-4 pt-3 border-top small text-secondary">
-        Já tem uma conta?
-        <a routerLink="" class="fw-medium text-decoration-none ms-1">Fazer login</a>
+      <div class="mb-3">
+        <label for="username" class="form-label small fw-medium" style="color: #d2d8ee;">
+          Username
+        </label>
+        <input
+          formControlName="userName"
+          id="username"
+          type="text"
+          class="form-control rounded-3 text-light border-secondary border-opacity-50"
+          style="background-color: rgba(12, 16, 32, 0.75);"
+          placeholder="ex: seu_usuario"
+          required
+        />
+        @if (registerForm.getError('required', 'userName') && (form.submitted || registerForm.get("userName")?.touched)){
+          <app-validation-massage text="Username is required!"></app-validation-massage>
+        }
       </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label small fw-medium" style="color: #d2d8ee;">
+          Email
+        </label>
+        <input
+          formControlName="email"
+          id="email"
+          type="email"
+          class="form-control rounded-3 text-light border-secondary border-opacity-50"
+          style="background-color: rgba(12, 16, 32, 0.75);"
+          placeholder="nome@exemplo.com"
+          required
+        />
+        @if ((registerForm.getError('required', 'email') || registerForm.getError('email', 'email'))&&( registerForm.get("email")?.touched || form.submitted)) {
+          <app-validation-massage text="Email válid is required!"></app-validation-massage>
+        }
+      </div>
+
+      <div class="mb-4">
+        <label for="password" class="form-label small fw-medium" style="color: #d2d8ee;">
+          Senha
+        </label>
+        <input
+          formControlName="password"
+          id="password"
+          type="password"
+          class="form-control rounded-3 text-light border-secondary border-opacity-50"
+          style="background-color: rgba(12, 16, 32, 0.75);"
+          placeholder="Digite sua senha"
+          required
+        />
+        @if (registerForm.getError('required', 'password') && (form.submitted || registerForm.get("password")?.touched)) {
+          <app-validation-massage text="Password is required!"></app-validation-massage>
+        }
+      </div>
+
+      <button
+        type="submit"
+        class="btn w-100 py-2 rounded-3 fw-semibold text-white border-0 shadow-sm"
+        style="background: linear-gradient(135deg, #6b5ce7 0%, #e07a5f 100%);"
+      >
+        Cadastrar
+      </button>
+    </form>
+
+    <div
+      class="text-center mt-4 pt-3 small border-top border-secondary border-opacity-25"
+      style="color: #b8c0dc;"
+    >
+      Já tem uma conta?
+      <a routerLink="" class="fw-medium text-decoration-none ms-1" style="color: #c8b6ff;">
+        Fazer login
+      </a>
     </div>
   </div>
 </div>

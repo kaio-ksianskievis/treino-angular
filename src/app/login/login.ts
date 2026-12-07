@@ -30,29 +30,32 @@ export class Login {
     });
   }
   login() {
-    const username = this.loginForm.getRawValue().username;
-    const password = this.loginForm.getRawValue().password;
-    this.http
-      .post(
-        'http://localhost:3000/user/login',
-        { userName: username, password: password },
-        { observe: 'response' },
-      )
-      .pipe(
-        tap((res) => {
-          const token = res.headers.get('x-access-token');
-          this.loginService.setToken(token);
-        }),
-      )
-      .subscribe({
-        next: (res) => {
-          this.navigate.navigate(['user', username]);
-        },
-        error: (HttpErrorResponse) => {
-          this.loginForm.reset();
-          alert('Username or password is incorrect.');
-        },
-      });
+    if(this.loginForm.valid) {
+      const username = this.loginForm.getRawValue().username;
+      const password = this.loginForm.getRawValue().password;
+      this.http
+        .post(
+          'http://localhost:3000/user/login',
+          { userName: username, password: password },
+          { observe: 'response' },
+        )
+        .pipe(
+          tap((res) => {
+            const token = res.headers.get('x-access-token');
+            this.loginService.setToken(token);
+          }),
+        )
+        .subscribe({
+          next: (res) => {
+            this.navigate.navigate(['user', username]);
+          },
+          error: (HttpErrorResponse) => {
+            this.loginForm.reset();
+            alert('Username or password is incorrect.');
+          },
+        });
+    }
+
   }
 
   protected readonly Register = Register;

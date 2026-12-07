@@ -1,50 +1,64 @@
-<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light px-3">
-  <div class="card border-0 shadow-sm rounded-4 w-100" style="max-width: 400px;">
-    <div class="card-body p-4 p-sm-5">
-      <div class="text-center mb-4">
-        <h1 class="h4 fw-bold mb-1">Login</h1>
-        <p class="text-secondary small mb-0">Acesse sua conta para continuar</p>
+<div
+  class="card border border-light border-opacity-10 shadow-lg rounded-4 text-light"
+  style="background-color: rgba(20, 26, 48, 0.88); backdrop-filter: blur(10px);"
+>
+  <div class="card-body p-4 p-sm-5">
+    <div class="text-center mb-4">
+      <p class="small text-uppercase fw-semibold mb-1" style="color: #f39c6b; letter-spacing: 0.08em;">
+        Bem-vindo
+      </p>
+      <h1 class="h4 fw-bold mb-1 text-white">Login</h1>
+      <p class="small mb-0" style="color: #b8c0dc;">Acesse sua conta para continuar</p>
+    </div>
+
+    <form #form="ngForm" [formGroup]="loginForm" (submit)="login()">
+      <div class="form-floating mb-3">
+        <input
+          formControlName="username"
+          type="text"
+          class="form-control rounded-3 text-light border-secondary border-opacity-50"
+          style="background-color: rgba(12, 16, 32, 0.75);"
+          id="loginEmail"
+          placeholder="nome@exemplo.com"
+        />
+        <label for="loginEmail" style="color: #a4aed0;">Username</label>
+        @if (loginForm.getError('required', 'username') && (form.submitted || loginForm.get("username")?.touched)) {
+          <app-validation-massage text="Username is required!"></app-validation-massage>
+        }
       </div>
 
-      <form [formGroup]="loginForm"  (submit)="login()">
-        <div class="form-floating mb-3">
-          <input
-            formControlName="username"
-            type="email"
-            class="form-control rounded-3"
-            id="loginEmail"
-            placeholder="nome@exemplo.com"
-          />
-          @if (loginForm.getError('required','username')){
-            <app-validation-massage text="Username is required!"></app-validation-massage>
-          }
+      <div class="form-floating mb-3">
+        <input
+          formControlName="password"
+          type="password"
+          class="form-control rounded-3 text-light border-secondary border-opacity-50"
+          style="background-color: rgba(12, 16, 32, 0.75);"
+          id="loginSenha"
+          placeholder="Senha"
+        />
+        <label for="loginSenha" style="color: #a4aed0;">Senha</label>
+        @if (loginForm.getError('required', 'password') && (form.submitted || loginForm.get("password")?.touched)) {
+          <app-validation-massage text="Password is required!"></app-validation-massage>
+        }
+      </div>
 
-          <label for="loginEmail">Username</label>
-        </div>
+      <div class="text-center mb-4">
+        <a
+          routerLink="register"
+          class="small text-decoration-none fw-medium"
+          style="color: #c8b6ff;"
+        >
+          Não tem uma conta?
+        </a>
+      </div>
 
-        <div class="form-floating mb-3">
-          <input
-            formControlName="password"
-
-            type="password"
-            class="form-control rounded-3"
-            id="loginSenha"
-            placeholder="Senha"
-          />
-          @if(loginForm.getError("required","password")){
-            <app-validation-massage text="Password is required!"></app-validation-massage>
-          }
-          <label for="loginSenha">Senha</label>
-        </div>
-
-        <div class="text-center mb-4">
-          <a routerLink="register"  class="small text-decoration-none">Não tem uma conta?</a>
-        </div>
-
-        <button [disabled]="loginForm.invalid" type="submit" class="btn btn-primary w-100 py-2 rounded-3 fw-semibold">
-          Entrar
-        </button>
-      </form>
-    </div>
+      <button
+        type="submit"
+        class="btn w-100 py-2 rounded-3 fw-semibold text-white border-0 shadow-sm"
+        style="background: linear-gradient(135deg, #6b5ce7 0%, #e07a5f 100%);"
+      >
+        Entrar
+      </button>
+    </form>
   </div>
 </div>

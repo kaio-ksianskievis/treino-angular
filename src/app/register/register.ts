@@ -28,9 +28,11 @@ export class Register {
   }
 
   signup() {
-    const newUser = this.registerForm.getRawValue() as NewUser;
-    this.http.post('http://localhost:3000/user/signup', newUser).subscribe(() => {
-      this.router.navigate(['']);
-    });
+    if(this.registerForm.valid){
+      const newUser = this.registerForm.getRawValue() as NewUser;
+      this.http.post('http://localhost:3000/user/signup', newUser).subscribe(() => {
+        this.router.navigate(['']);
+      });
+    }
   }
 }
