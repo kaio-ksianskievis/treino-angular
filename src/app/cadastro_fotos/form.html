@@ -20,18 +20,23 @@
         </p>
       </div>
 
-      <form>
+      <form #form=ngForm [formGroup]="formGroup" (submit)="criar()" >
         <div class="mb-4">
           <label for="photoFile" class="form-label small fw-medium" style="color: #d2d8ee;">
             Arquivo da imagem
           </label>
           <input
+            (change)="pegaArquivo($event)"
+            formControlName="file"
             id="photoFile"
             type="file"
             accept="image/*"
             class="form-control rounded-3 text-light"
             style="background-color: rgba(12, 16, 32, 0.82); border: 1px solid rgba(164, 174, 208, 0.35);"
           />
+          @if (formGroup.getError("required","file") && form.submitted){
+            <app-validation-massage text="O arquivo da foto é obrigatório!"></app-validation-massage>
+          }
           <div class="form-text small mt-1" style="color: #8f99bd;">
             Formatos aceitos: JPG, PNG ou WEBP.
           </div>
@@ -42,12 +47,16 @@
             Descrição
           </label>
           <textarea
+            formControlName="descricao"
             id="photoDescription"
             rows="3"
             class="form-control rounded-3 text-light"
             style="background-color: rgba(12, 16, 32, 0.82); border: 1px solid rgba(164, 174, 208, 0.35);"
             placeholder="Escreva uma descrição para a foto..."
           ></textarea>
+          @if (formGroup.getError("required","descricao") && (form.submitted || formGroup.get('descricao')?.touched)){
+            <app-validation-massage text="A descrição da foto é obrigatória!"></app-validation-massage>
+          }
         </div>
 
         <div class="d-flex flex-column flex-sm-row gap-2 pt-2">
