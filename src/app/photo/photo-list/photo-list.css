@@ -1,0 +1,62 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #1e294b 0%, #111629 55%, #0b0e1a 100%);
+}
+
+.surface-card {
+  background-color: rgba(20, 26, 48, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.35);
+}
+
+.eyebrow-accent {
+  color: #f39c6b;
+  letter-spacing: 0.08em;
+}
+
+.muted-copy {
+  color: #b8c0dc;
+}
+
+.count-badge {
+  background: linear-gradient(135deg, #6b5ce7 0%, #e07a5f 100%);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.search-addon,
+.search-input {
+  background-color: rgba(12, 16, 32, 0.82);
+  border-color: rgba(164, 174, 208, 0.35);
+  color: #e6ebff;
+}
+
+.search-addon {
+  color: #a4aed0;
+}
+
+.search-input::placeholder {
+  color: #8f99bd;
+}
+
+.search-input:focus {
+  background-color: rgba(12, 16, 32, 0.95);
+  border-color: #c8b6ff;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.photo-meta {
+  border-color: rgba(164, 174, 208, 0.16) !important;
+  background-color: rgba(15, 20, 38, 0.75);
+}
+
+.text-coral {
+  color: #f39c6b;
+}
+
+.text-lilac {
+  color: #c8b6ff;
+}

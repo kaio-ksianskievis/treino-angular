@@ -1,8 +1,10 @@
-<div class="card border-dark text-center">
-  @if(tittle){
-    <h4 class="card-header">{{tittle}}</h4>
+<div class="photo-card card h-100 rounded-4 overflow-hidden">
+  @if (tittle) {
+    <h4 class="photo-card-header card-header h6 fw-semibold mb-0 py-3 px-3">
+      {{ tittle }}
+    </h4>
   }
-  <div class="card-body justify-content-center">
-        <ng-content></ng-content>
+  <div class="card-body p-0 d-flex flex-column justify-content-between">
+    <ng-content></ng-content>
   </div>
 </div>

@@ -1,64 +1,76 @@
-<div class="container py-4">
-  <div class="bg-light border rounded-4 p-4 mb-4 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
-    <div>
-      <p class="text-secondary small text-uppercase fw-semibold mb-1">Galeria</p>
-      <h2 class="h4 fw-bold mb-1">Olá {{nome}}, bem-vindo de volta!</h2>
-      <p class="text-secondary small mb-0">Explore as fotos, filtre por descrição e carregue mais quando quiser.</p>
-    </div>
-    <span class="badge text-bg-primary rounded-pill px-3 py-2 align-self-start align-self-sm-center">
-      {{ filteredPhotos.length }} {{ filteredPhotos.length === 1 ? 'foto' : 'fotos' }}
-    </span>
-    @if(logado){
-      <app-logout></app-logout>
-    } @else {
-      <app-login-button></app-login-button>
-    }
-  </div>
+<div class="gallery-wrapper min-vh-100 py-4 text-light">
+  <div class="container">
+    <!-- Cabeçalho de boas-vindas -->
+    <div class="surface-card rounded-4 p-4 mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+      <div>
+        <p class="eyebrow-accent small text-uppercase fw-semibold mb-1">Galeria</p>
+        <h2 class="h4 fw-bold text-white mb-1">Olá {{ nome }}, bem-vindo de volta!</h2>
+        <p class="muted-copy small mb-0">
+          Explore as fotos, filtre por descrição e carregue mais quando quiser.
+        </p>
+      </div>
 
-
-  <div class="row justify-content-center mb-4">
-    <div class="col-12 col-md-8 col-lg-6">
-      <form (submit)="$event.preventDefault()" class="input-group shadow-sm rounded-3 overflow-hidden">
-        <span class="input-group-text bg-white border-end-0 text-secondary">
-          <i class="fa fa-search"></i>
+      <div class="d-flex flex-wrap align-items-center gap-2 align-self-start align-self-md-center">
+        <span class="badge count-badge rounded-pill px-3 py-2">
+          {{ filteredPhotos.length }} {{ filteredPhotos.length === 1 ? 'foto' : 'fotos' }}
         </span>
-        <input
-          class="form-control border-start-0 ps-0"
-          type="search"
-          placeholder="Buscar por descrição..."
-          autofocus
-          (input)="fazFiltro($event)"
-        />
-      </form>
+
+        @if (logado) {
+          <app-logout></app-logout>
+        } @else {
+          <app-login-button></app-login-button>
+        }
+      </div>
     </div>
-  </div>
 
+    <!-- Barra de busca -->
+    <div class="row justify-content-center mb-4">
+      <div class="col-12 col-md-8 col-lg-6">
+        <form (submit)="$event.preventDefault()" class="input-group search-group rounded-3 overflow-hidden shadow-sm">
+          <span class="input-group-text search-addon border-end-0">
+            <i class="fa fa-search"></i>
+          </span>
+          <input
+            class="form-control search-input border-start-0 ps-0 text-light"
+            type="search"
+            placeholder="Buscar por descrição..."
+            autofocus
+            (input)="fazFiltro($event)"
+          />
+        </form>
+      </div>
+    </div>
 
-  <ol class="list-unstyled row g-4 mb-4">
-    @for (photo of filteredPhotos; track photo.id) {
-      <li class="col-12 col-sm-6 col-lg-4">
-        <app-card darken-on-hover class="h-100 d-block shadow-sm rounded-3 overflow-hidden">
-          <photo-component [url]="photo.url" [description]="photo.description"></photo-component>
-          <div class="px-3 py-2 d-flex align-items-center gap-3 text-secondary small">
-            <span><i class="fa fa-heart-o me-1"></i>{{ photo.likes }}</span>
-            <span><i class="fa fa-comment-o me-1"></i>{{ photo.comments }}</span>
+    <!-- Grade de fotos -->
+    <ol class="list-unstyled row g-4 mb-4">
+      @for (photo of filteredPhotos; track photo.id) {
+        <li class="col-12 col-sm-6 col-lg-4">
+          <app-card darken-on-hover class="d-block h-100">
+            <photo-component [url]="photo.url" [description]="photo.description"></photo-component>
+            <div class="px-3 py-2 d-flex align-items-center justify-content-between small muted-copy border-top photo-meta">
+              <div class="d-flex align-items-center gap-3">
+                <span><i class="fa fa-heart-o me-1 text-coral"></i>{{ photo.likes }}</span>
+                <span><i class="fa fa-comment-o me-1 text-lilac"></i>{{ photo.comments }}</span>
+              </div>
+              <span class="small text-truncate ms-2" [title]="photo.description">{{ photo.description }}</span>
+            </div>
+          </app-card>
+        </li>
+      } @empty {
+        <li class="col-12">
+          <div class="text-center surface-card rounded-4 p-5 my-2">
+            <h2 class="h5 fw-bold text-white mb-2">Nenhuma foto encontrada</h2>
+            <p class="muted-copy mb-0">
+              Não encontramos resultados para esse filtro. Tente conferir a descrição da imagem.
+            </p>
           </div>
-        </app-card>
-      </li>
-    } @empty {
-      <li class="col-12">
-        <div class="text-center bg-light border rounded-4 p-5 my-2">
-          <h2 class="h5 fw-bold mb-2">Nenhuma foto encontrada</h2>
-          <p class="text-secondary mb-0">
-            Não encontramos resultados para esse filtro. Tente conferir a descrição da imagem.
-          </p>
-        </div>
-      </li>
-    }
-  </ol>
+        </li>
+      }
+    </ol>
 
-
-  <div class="d-flex justify-content-center pt-2">
-    <app-load-more (click)="loadMore()" [hasMore]="hasMore"></app-load-more>
+    <!-- Carregar mais -->
+    <div class="d-flex justify-content-center pt-2">
+      <app-load-more (click)="loadMore()" [hasMore]="hasMore"></app-load-more>
+    </div>
   </div>
 </div>
