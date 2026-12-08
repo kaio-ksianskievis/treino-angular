@@ -1,0 +1,165 @@
+<div
+  class="min-vh-100 py-4 py-lg-5"
+  style="
+    background:
+      radial-gradient(circle at 18% 12%, rgba(138, 127, 224, 0.22), transparent 48%),
+      radial-gradient(circle at 82% 85%, rgba(244, 114, 182, 0.12), transparent 48%),
+      linear-gradient(160deg, #0b0e1e 0%, #12162d 55%, #0d1024 100%);
+  "
+>
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <a
+        (click)="voltar()"
+        class="btn btn-sm rounded-3 px-3 py-2 d-inline-flex align-items-center gap-2"
+        style="
+          background: rgba(24, 29, 58, 0.85);
+          border: 1px solid rgba(138, 127, 224, 0.34);
+          color: #e6e8f5;
+        "
+      >
+        <span>←</span>
+        <span>Voltar</span>
+      </a>
+
+      <span
+        class="badge rounded-pill px-3 py-2 fw-normal"
+        style="
+          background: rgba(138, 127, 224, 0.16);
+          border: 1px solid rgba(138, 127, 224, 0.3);
+          color: #c7c2f5;
+          font-size: 0.78rem;
+        "
+      >
+        Detalhes da foto
+      </span>
+    </div>
+
+    @if (photo) {
+      <div
+        class="row g-0 rounded-4 overflow-hidden shadow-lg"
+        style="
+          background: #141933;
+          border: 1px solid rgba(138, 127, 224, 0.26);
+          min-height: 540px;
+        "
+      >
+        <!-- Lateral esquerda: Foto -->
+        <div
+          class="col-12 col-lg-7 d-flex align-items-center justify-content-center p-4"
+          style="
+            background:
+              radial-gradient(circle at 25% 20%, rgba(138, 127, 224, 0.18), transparent 55%),
+              #0e1226;
+            border-bottom: 1px solid rgba(138, 127, 224, 0.18);
+          "
+        >
+          <div
+            class="w-100 h-100 d-flex align-items-center justify-content-center rounded-4 p-3"
+            style="
+              background: #131831;
+              border: 1px solid rgba(138, 127, 224, 0.16);
+            "
+          >
+            <photo-component
+              [url]="photo.url"
+              class="d-block"
+              style="
+                max-height: 460px;
+                max-width: 100%;
+                width: auto;
+                height: auto;
+                border-radius: 14px;
+                box-shadow: 0 14px 34px rgba(5, 7, 18, 0.65);
+              "
+            ></photo-component>
+          </div>
+        </div>
+
+        <!-- Lateral direita: Descrição e Comentários -->
+        <div
+          class="col-12 col-lg-5 d-flex flex-column justify-content-between p-4 p-xl-5"
+          style="
+            background: #181e3d;
+            border-left: 1px solid rgba(138, 127, 224, 0.2);
+          "
+        >
+          <div>
+            <div class="mb-2">
+              <span
+                class="text-uppercase fw-semibold"
+                style="letter-spacing: 0.08em; font-size: 0.72rem; color: #a9a2ec;"
+              >
+                Descrição
+              </span>
+            </div>
+
+            <div
+              class="p-3 rounded-3 mb-4"
+              style="
+                background: #11152c;
+                border: 1px solid rgba(138, 127, 224, 0.18);
+              "
+            >
+              <p class="mb-0 small" style="color: #eef0fa; line-height: 1.6;">
+                {{ photo.description }}
+              </p>
+            </div>
+
+            <div class="mb-2">
+              <span
+                class="text-uppercase fw-semibold"
+                style="letter-spacing: 0.08em; font-size: 0.72rem; color: #a9a2ec;"
+              >
+                Comentários
+              </span>
+            </div>
+
+            <div
+              class="rounded-3 p-3 mb-4"
+              style="
+                min-height: 220px;
+                max-height: 260px;
+                overflow-y: auto;
+                background: #11152c;
+                border: 1px solid rgba(138, 127, 224, 0.16);
+              "
+            ></div>
+          </div>
+
+          <div class="pt-3" style="border-top: 1px solid rgba(138, 127, 224, 0.2);">
+            <form [formGroup]="formGroup">
+              <div class="input-group">
+                <input
+                  type="text"
+                  formControlName="comentario"
+                  placeholder="Escreva um comentário..."
+                  class="form-control"
+                  style="
+                    background-color: #0e1226;
+                    border: 1px solid rgba(138, 127, 224, 0.36);
+                    color: #eef0fa;
+                    border-radius: 10px 0 0 10px;
+                  "
+                />
+                <button
+                  type="submit"
+                  class="btn fw-semibold px-4"
+                  style="
+                    background: linear-gradient(135deg, #7c69ef, #c05688);
+                    border: none;
+                    color: #ffffff;
+                    border-radius: 0 10px 10px 0;
+                    box-shadow: 0 6px 18px rgba(124, 105, 239, 0.32);
+                  "
+                >
+                  Enviar
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

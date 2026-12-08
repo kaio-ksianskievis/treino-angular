@@ -1,0 +1,59 @@
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Photo} from '../photo/photo';
+import { PhotoComponent } from '../photo/photo.component';
+import { LoginService } from '../login/login-service';
+import { jwtDecode } from 'jwt-decode';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+
+@Component({
+  selector: 'app-detalhes-foto',
+  imports: [PhotoComponent, ReactiveFormsModule],
+  templateUrl: './detalhes-foto.html',
+  styleUrl: './detalhes-foto.css',
+})
+export class DetalhesFoto implements OnInit {
+  formGroup: FormGroup;
+  photo: Photo | null = null;
+  idPhoto: number = 0;
+  nome: string = '';
+
+  constructor(
+    private http: HttpClient,
+    private activeRoute: ActivatedRoute,
+    private cdr: ChangeDetectorRef,
+    private loginService: LoginService,
+    private router: Router,
+    private formBuilder: FormBuilder,
+  ) {
+    this.formGroup = formBuilder.group({
+      comentario: ['', Validators.required]
+    })
+  }
+
+  ngOnInit(): void {
+    this.idPhoto = Number(this.activeRoute.snapshot.params['idPhoto']);
+
+    this.http.get<Photo>('http://localhost:3000/photos/' + this.idPhoto).subscribe({
+      next: (res) => {
+        if (res != null) {
+          this.photo = res;
+          this.cdr.markForCheck();
+        }
+      },
+      error: (err) => {
+        console.error('Erro ao carregar foto:', err);
+      },
+    });
+  }
+
+  voltar() {
+    const token = this.loginService.getToken();
+    if (token) {
+      const user: string | any = jwtDecode(token);
+      this.nome = user.name;
+      this.router.navigate(['/user', this.nome]);
+    }
+  }
+}

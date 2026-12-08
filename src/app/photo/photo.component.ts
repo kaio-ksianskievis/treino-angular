@@ -7,9 +7,9 @@ const rota: string = "http://localhost:3000/imgs/"
 export class PhotoComponent {
    private _url = '';
    @Input() description = "";
-   @Input() set url(url: string) {
+   @Input() set url(url: string|undefined) {
      if(!url){
-       this.url = "";
+       this._url = "";
        return;
      }
      this._url = url.startsWith('data') ? url : rota + url;

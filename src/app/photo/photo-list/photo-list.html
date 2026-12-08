@@ -55,16 +55,18 @@
     <ol class="list-unstyled row g-4 mb-4">
       @for (photo of filteredPhotos; track photo.id) {
         <li class="col-12 col-sm-6 col-lg-4">
-          <app-card darken-on-hover class="d-block h-100">
-            <photo-component [url]="photo.url" [description]="photo.description"></photo-component>
-            <div class="px-3 py-2 d-flex align-items-center justify-content-between small muted-copy border-top photo-meta">
-              <div class="d-flex align-items-center gap-3">
-                <span><i class="fa fa-heart-o me-1 text-coral"></i>{{ photo.likes }}</span>
-                <span><i class="fa fa-comment-o me-1 text-lilac"></i>{{ photo.comments }}</span>
+          <a [routerLink]="['/p',photo.id]">
+            <app-card darken-on-hover class="d-block h-100">
+              <photo-component [url]="photo.url" [description]="photo.description"></photo-component>
+              <div class="px-3 py-2 d-flex align-items-center justify-content-between small muted-copy border-top photo-meta">
+                <div class="d-flex align-items-center gap-3">
+                  <span><i class="fa fa-heart-o me-1 text-coral"></i>{{ photo.likes }}</span>
+                  <span><i class="fa fa-comment-o me-1 text-lilac"></i>{{ photo.comments }}</span>
+                </div>
+                <span class="small text-truncate ms-2" [title]="photo.description">{{ photo.description }}</span>
               </div>
-              <span class="small text-truncate ms-2" [title]="photo.description">{{ photo.description }}</span>
-            </div>
-          </app-card>
+            </app-card>
+          </a>
         </li>
       } @empty {
         <li class="col-12">
