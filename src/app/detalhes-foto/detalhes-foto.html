@@ -128,7 +128,7 @@
           </div>
 
           <div class="pt-3" style="border-top: 1px solid rgba(138, 127, 224, 0.2);">
-            <form [formGroup]="formGroup">
+            <form #form="ngForm" [formGroup]="formGroup">
               <div class="input-group">
                 <input
                   type="text"
@@ -142,6 +142,7 @@
                     border-radius: 10px 0 0 10px;
                   "
                 />
+
                 <button
                   type="submit"
                   class="btn fw-semibold px-4"
@@ -156,6 +157,9 @@
                   Enviar
                 </button>
               </div>
+              @if (formGroup.getError("required","comentario")&&(form.submitted || formGroup.get("comentario")?.touched )){
+                <app-validation-massage text="O comentário é obrigatório!"></app-validation-massage>
+              }
             </form>
           </div>
         </div>

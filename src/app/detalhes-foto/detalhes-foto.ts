@@ -6,10 +6,11 @@ import { PhotoComponent } from '../photo/photo.component';
 import { LoginService } from '../login/login-service';
 import { jwtDecode } from 'jwt-decode';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ValidationMassage } from '../validation-massage/validation-massage';
 
 @Component({
   selector: 'app-detalhes-foto',
-  imports: [PhotoComponent, ReactiveFormsModule],
+  imports: [PhotoComponent, ReactiveFormsModule, ValidationMassage],
   templateUrl: './detalhes-foto.html',
   styleUrl: './detalhes-foto.css',
 })
@@ -28,8 +29,8 @@ export class DetalhesFoto implements OnInit {
     private formBuilder: FormBuilder,
   ) {
     this.formGroup = formBuilder.group({
-      comentario: ['', Validators.required]
-    })
+      comentario: ['', Validators.required],
+    });
   }
 
   ngOnInit(): void {
@@ -54,6 +55,14 @@ export class DetalhesFoto implements OnInit {
       const user: string | any = jwtDecode(token);
       this.nome = user.name;
       this.router.navigate(['/user', this.nome]);
+    }
+  }
+  criarComentario() {
+    if (this.formGroup.valid) {
+      const texto = this.formGroup.get('comentario')?.value;
+      this.http
+        .post('http://localhost:3000/photos/' + this.photo + '/comments', { commentText: texto })
+        .subscribe({});
     }
   }
 }
