@@ -1,0 +1,16 @@
+.preview-photo {
+  display: block;
+  max-height: 380px;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}
+
+:host ::ng-deep .preview-photo img {
+  display: block;
+  max-height: 380px;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}

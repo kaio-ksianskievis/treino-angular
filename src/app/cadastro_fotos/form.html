@@ -25,21 +25,43 @@
           <label for="photoFile" class="form-label small fw-medium" style="color: #d2d8ee;">
             Arquivo da imagem
           </label>
-          <input
-            (change)="pegaArquivo($event)"
-            formControlName="file"
-            id="photoFile"
-            type="file"
-            accept="image/*"
-            class="form-control rounded-3 text-light"
-            style="background-color: rgba(12, 16, 32, 0.82); border: 1px solid rgba(164, 174, 208, 0.35);"
-          />
+          @if (!fotoFoiSelecionada) {
+            <input
+              (change)="pegaArquivo($event)"
+              formControlName="file"
+              id="photoFile"
+              type="file"
+              accept="image/*"
+              class="form-control rounded-3 text-light"
+              style="background-color: rgba(12, 16, 32, 0.82); border: 1px solid rgba(164, 174, 208, 0.35);"
+            />
+            <div class="form-text small mt-1" style="color: #8f99bd;">
+              Formatos aceitos: JPG, PNG ou WEBP.
+            </div>
+          } @else if(preview) {
+            <div
+              class="rounded-4 overflow-hidden mt-2 p-2 d-flex justify-content-center align-items-center"
+              style="background-color: rgba(12, 16, 32, 0.75); border: 1px solid rgba(138, 127, 224, 0.25);"
+            >
+              <photo-component
+                [url]="preview"
+                class="preview-photo"
+              ></photo-component>
+            </div>
+            <div class="d-flex justify-content-end mt-2">
+              <button
+                (click)="limparFoto()"
+                type="button"
+                class="btn btn-sm py-1 px-3 rounded-3"
+                style="background-color: rgba(12, 16, 32, 0.8); border: 1px solid rgba(164, 174, 208, 0.35); color: #d2d8ee;"
+              >
+                Trocar imagem
+              </button>
+            </div>
+          }
           @if (formGroup.getError("required","file") && form.submitted){
             <app-validation-massage text="O arquivo da foto é obrigatório!"></app-validation-massage>
           }
-          <div class="form-text small mt-1" style="color: #8f99bd;">
-            Formatos aceitos: JPG, PNG ou WEBP.
-          </div>
         </div>
 
         <div class="mb-4">
