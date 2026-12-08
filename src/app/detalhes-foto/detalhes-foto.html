@@ -128,7 +128,7 @@
           </div>
 
           <div class="pt-3" style="border-top: 1px solid rgba(138, 127, 224, 0.2);">
-            <form #form="ngForm" [formGroup]="formGroup">
+            <form #form="ngForm" [formGroup]="formGroup" (submit)="criarComentario()">
               <div class="input-group">
                 <input
                   type="text"

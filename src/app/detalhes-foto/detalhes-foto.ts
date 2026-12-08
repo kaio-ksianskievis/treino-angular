@@ -61,7 +61,7 @@ export class DetalhesFoto implements OnInit {
     if (this.formGroup.valid) {
       const texto = this.formGroup.get('comentario')?.value;
       this.http
-        .post('http://localhost:3000/photos/' + this.photo + '/comments', { commentText: texto })
+        .post('http://localhost:3000/photos/' + this.idPhoto + '/comments', { commentText: texto })
         .subscribe({});
     }
   }
