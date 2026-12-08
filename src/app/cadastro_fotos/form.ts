@@ -39,7 +39,8 @@ export class Form {
         formData.append('imageFile', this.arquivo);
         this.http.post('http://localhost:3000/photos/upload',formData)
           .subscribe((res)=>{
-              this.router.navigate(['/user'+this.usermame]);
+              console.log("aqui chegou");
+              this.router.navigate(['/user/'+this.usermame]);
           })
       }
     }

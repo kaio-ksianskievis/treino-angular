@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-const rota: string = "localhost:3000/img/"
+const rota: string = "http://localhost:3000/imgs/"
 @Component({
   selector : 'photo-component',
   templateUrl : './photo.component.html',

@@ -56,7 +56,6 @@ export class PhotoList {
   ) {
     this.username = activate.snapshot.params['username'];
     photoService.listFromUserPaginaded(this.username, 1).subscribe((res) => {
-      console.log(res);
       this.allPhotos = res;
       this.filteredPhotos = res;
       const token: string | any = this.loginService.getToken();
