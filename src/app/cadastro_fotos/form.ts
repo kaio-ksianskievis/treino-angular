@@ -34,19 +34,22 @@ export class Form {
     this.formGroup = formBuilder.group({
       file: ['', Validators.required],
       descricao: ['', Validators.required],
+      allowComments:['']
     });
   }
   criar() {
     if (this.formGroup.valid) {
       console.log(this.arquivo);
       const descricao = this.formGroup.get('descricao')?.value;
+      const permicao = Boolean(this.formGroup.get('allowComments')?.value);
+
       const formData = new FormData();
       if (this.arquivo != null) {
         formData.append('description', descricao);
-        formData.append('allowComments', 'true');
+        formData.append('allowComments', String(permicao));
         formData.append('imageFile', this.arquivo);
         this.http.post('http://localhost:3000/photos/upload', formData).subscribe((res) => {
-          console.log('aqui chegou');
+          console.log(res);
           this.router.navigate(['/user',this.usermame]);
         });
       }

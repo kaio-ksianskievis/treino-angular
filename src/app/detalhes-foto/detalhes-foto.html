@@ -16,6 +16,7 @@
           background: rgba(24, 29, 58, 0.85);
           border: 1px solid rgba(138, 127, 224, 0.34);
           color: #e6e8f5;
+          cursor: pointer;
         "
       >
         <span>←</span>
@@ -106,79 +107,101 @@
               </p>
             </div>
 
-            <div class="mb-2">
-              <span
-                class="text-uppercase fw-semibold"
-                style="letter-spacing: 0.08em; font-size: 0.72rem; color: #a9a2ec;"
-              >
-                Comentários
-              </span>
-            </div>
-
-            <div
-              class="rounded-3 p-3 mb-4"
-              style="
-    min-height: 220px;
-    max-height: 260px;
-    overflow-y: auto;
-    background: #11152c;
-    border: 1px solid rgba(138, 127, 224, 0.16);
-  "
-            >
-              @if (listaComentarios.length === 0) {
-                <div
-                  class="h-100 d-flex flex-column align-items-center justify-content-center text-center py-4 px-2"
-                  style="min-height: 185px; color: #7c84a8;"
+            @if (photo.allowComments) {
+              <div class="mb-2">
+                <span
+                  class="text-uppercase fw-semibold"
+                  style="letter-spacing: 0.08em; font-size: 0.72rem; color: #a9a2ec;"
                 >
-                  <span class="small fw-medium" style="color: #a9a2ec;">Nenhum comentário ainda</span>
-                  <span style="font-size: 0.78rem;">Seja o primeiro a deixar um comentário.</span>
-                </div>
-              } @else {
-                <div class="d-flex flex-column gap-2">
-                  @for (item of listaComentarios; track item.date ?? $index) {
-                        <app-comentario [text]="item.text" [data]="item.date" [userName]="item.userName"></app-comentario>
-                  }
-                </div>
-              }
-            </div>
-
-          </div>
-
-          <div class="pt-3" style="border-top: 1px solid rgba(138, 127, 224, 0.2);">
-            <form #form="ngForm" [formGroup]="formGroup" (submit)="criarComentario()">
-              <div class="input-group">
-                <input
-                  type="text"
-                  formControlName="comentario"
-                  placeholder="Escreva um comentário..."
-                  class="form-control"
-                  style="
-                    background-color: #0e1226;
-                    border: 1px solid rgba(138, 127, 224, 0.36);
-                    color: #eef0fa;
-                    border-radius: 10px 0 0 10px;
-                  "
-                />
-
-                <button
-                  type="submit"
-                  class="btn fw-semibold px-4"
-                  style="
-                    background: linear-gradient(135deg, #7c69ef, #c05688);
-                    border: none;
-                    color: #ffffff;
-                    border-radius: 0 10px 10px 0;
-                    box-shadow: 0 6px 18px rgba(124, 105, 239, 0.32);
-                  "
-                >
-                  Enviar
-                </button>
+                  Comentários
+                </span>
               </div>
-              @if (formGroup.getError("required","comentario")&&(form.submitted )){
-                <app-validation-massage text="O comentário é obrigatório!"></app-validation-massage>
-              }
-            </form>
+
+              <div
+                class="rounded-3 p-3 mb-4"
+                style="
+                  min-height: 220px;
+                  max-height: 260px;
+                  overflow-y: auto;
+                  background: #11152c;
+                  border: 1px solid rgba(138, 127, 224, 0.16);
+                "
+              >
+                @if (listaComentarios.length === 0) {
+                  <div
+                    class="h-100 d-flex flex-column align-items-center justify-content-center text-center py-4 px-2"
+                    style="min-height: 185px; color: #7c84a8;"
+                  >
+                    <span class="small fw-medium" style="color: #a9a2ec;">Nenhum comentário ainda</span>
+                    <span style="font-size: 0.78rem;">Seja o primeiro a deixar um comentário.</span>
+                  </div>
+                } @else {
+                  <div class="d-flex flex-column gap-2">
+                    @for (item of listaComentarios; track item.date ?? $index) {
+                      <app-comentario
+                        [text]="item.text"
+                        [data]="item.date"
+                        [userName]="item.userName"
+                      ></app-comentario>
+                    }
+                  </div>
+                }
+              </div>
+            } @else {
+              <div
+                class="text-center py-4 px-3 rounded-3 my-3"
+                style="
+                  background: #11152c;
+                  border: 1px dashed rgba(138, 127, 224, 0.25);
+                "
+              >
+                <p class="mb-1 small fw-semibold" style="color: #c7c2f5;">
+                  Comentários desativados
+                </p>
+                <p class="mb-0" style="font-size: 0.78rem; color: #7c84a8;">
+                  O autor desta foto desativou os comentários para esta publicação.
+                </p>
+              </div>
+            }
           </div>
+
+          @if (photo.allowComments) {
+            <div class="pt-3" style="border-top: 1px solid rgba(138, 127, 224, 0.2);">
+              <form #form="ngForm" [formGroup]="formGroup" (submit)="criarComentario()">
+                <div class="input-group">
+                  <input
+                    type="text"
+                    formControlName="comentario"
+                    placeholder="Escreva um comentário..."
+                    class="form-control"
+                    style="
+                      background-color: #0e1226;
+                      border: 1px solid rgba(138, 127, 224, 0.36);
+                      color: #eef0fa;
+                      border-radius: 10px 0 0 10px;
+                    "
+                  />
+
+                  <button
+                    type="submit"
+                    class="btn fw-semibold px-4"
+                    style="
+                      background: linear-gradient(135deg, #7c69ef, #c05688);
+                      border: none;
+                      color: #ffffff;
+                      border-radius: 0 10px 10px 0;
+                      box-shadow: 0 6px 18px rgba(124, 105, 239, 0.32);
+                    "
+                  >
+                    Enviar
+                  </button>
+                </div>
+                @if (formGroup.getError("required", "comentario") && form.submitted) {
+                  <app-validation-massage text="O comentário é obrigatório!"></app-validation-massage>
+                }
+              </form>
+            </div>
+          }
         </div>
       </div>
     }

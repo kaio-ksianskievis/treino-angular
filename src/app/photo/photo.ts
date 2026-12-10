@@ -4,4 +4,5 @@ export interface Photo {
   description: string
   likes: number
   comments: number
+  allowComments: boolean
 }

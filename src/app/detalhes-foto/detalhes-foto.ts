@@ -8,7 +8,6 @@ import { jwtDecode } from 'jwt-decode';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ValidationMassage } from '../validation-massage/validation-massage';
 import { ComentarioInterface } from './ComentarioInterface';
-import { DatePipe } from '@angular/common';
 import { Comentario } from './comentario/comentario';
 
 
@@ -18,8 +17,6 @@ import { Comentario } from './comentario/comentario';
     PhotoComponent,
     ReactiveFormsModule,
     ValidationMassage,
-    DatePipe,
-    RouterLink,
     Comentario,
   ],
   templateUrl: './detalhes-foto.html',
@@ -51,6 +48,7 @@ export class DetalhesFoto implements OnInit {
       next: (res) => {
         if (res != null) {
           this.photo = res;
+          console.log(res);
           this.cdr.markForCheck();
         }
       },
@@ -98,6 +96,4 @@ export class DetalhesFoto implements OnInit {
         },
       });
   }
-
-  protected readonly Date = Date;
 }
