@@ -118,13 +118,30 @@
             <div
               class="rounded-3 p-3 mb-4"
               style="
-                min-height: 220px;
-                max-height: 260px;
-                overflow-y: auto;
-                background: #11152c;
-                border: 1px solid rgba(138, 127, 224, 0.16);
-              "
-            ></div>
+    min-height: 220px;
+    max-height: 260px;
+    overflow-y: auto;
+    background: #11152c;
+    border: 1px solid rgba(138, 127, 224, 0.16);
+  "
+            >
+              @if (listaComentarios.length === 0) {
+                <div
+                  class="h-100 d-flex flex-column align-items-center justify-content-center text-center py-4 px-2"
+                  style="min-height: 185px; color: #7c84a8;"
+                >
+                  <span class="small fw-medium" style="color: #a9a2ec;">Nenhum comentário ainda</span>
+                  <span style="font-size: 0.78rem;">Seja o primeiro a deixar um comentário.</span>
+                </div>
+              } @else {
+                <div class="d-flex flex-column gap-2">
+                  @for (item of listaComentarios; track item.date ?? $index) {
+                        <app-comentario [text]="item.text" [data]="item.date" [userName]="item.userName"></app-comentario>
+                  }
+                </div>
+              }
+            </div>
+
           </div>
 
           <div class="pt-3" style="border-top: 1px solid rgba(138, 127, 224, 0.2);">
@@ -157,7 +174,7 @@
                   Enviar
                 </button>
               </div>
-              @if (formGroup.getError("required","comentario")&&(form.submitted || formGroup.get("comentario")?.touched )){
+              @if (formGroup.getError("required","comentario")&&(form.submitted )){
                 <app-validation-massage text="O comentário é obrigatório!"></app-validation-massage>
               }
             </form>

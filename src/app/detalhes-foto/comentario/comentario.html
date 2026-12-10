@@ -1,0 +1,42 @@
+<div
+  class="p-3 rounded-3"
+  style="
+            background: rgba(24, 29, 58, 0.78);
+            border: 1px solid rgba(138, 127, 224, 0.18);
+          "
+>
+  <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+    <div class="d-flex align-items-center gap-2">
+              <span
+                class="rounded-circle d-inline-flex align-items-center justify-content-center fw-semibold"
+                style="
+                  width: 24px;
+                  height: 24px;
+                  font-size: 0.72rem;
+                  background: linear-gradient(135deg, #7c69ef, #c05688);
+                  color: #ffffff;
+                "
+              >
+                {{ (userName || 'U').charAt(0).toUpperCase() }}
+              </span>
+      <a [routerLink]="'/user/'+userName">
+                      <span class="fw-semibold small" style="color: #c7c2f5;">
+                        {{ userName || 'Usuário' }}
+                      </span>
+      </a>
+    </div>
+
+    @if (data) {
+      <span style="font-size: 0.72rem; color: #7c84a8;">
+                {{ data | date:'dd/MM/yyyy HH:mm' }}
+              </span>
+    }
+  </div>
+
+  <p
+    class="mb-0 small"
+    style="color: #eef0fa; line-height: 1.5; word-break: break-word;"
+  >
+    {{ text }}
+  </p>
+</div>
